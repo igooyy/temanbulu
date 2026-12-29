@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: 'Temanbulu',
   tagline: 'Setiap bulu berhak punya rumah.',
-  domain: 'https://temanbulu.my.id',
+  domain: 'https://www.temanbulu.my.id',
   supportEmail: 'halo@temanbulu.my.id',
   storageBucket: 'pet-images',
   pageSize: 12,
