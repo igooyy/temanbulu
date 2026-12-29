@@ -1,8 +1,9 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Plus, Search, Sun, X } from 'lucide-react';
+import { Plus, Search, X } from 'lucide-react';
 import { SITE_CONFIG } from '../../config';
 import { BrandLogoMark } from '../ui/Icons';
 import { Button } from '../ui/Button';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 export function Header({
   searchValue = '',
@@ -72,15 +73,7 @@ export function Header({
             Tentang
           </Link>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-            title={isDark ? 'Mode terang' : 'Mode gelap'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-soft)] cursor-pointer transition-colors shrink-0"
-          >
-            {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-          </button>
+          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
 
           <Button
             onClick={handleOpenPost}

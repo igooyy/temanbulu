@@ -1,8 +1,8 @@
-import { Moon, Sun } from 'lucide-react';
 import { SITE_CONFIG } from '../../config';
 import { BrandLogoMark } from '../ui/Icons';
 import { CatMascot, DogMascot } from '../ui/Mascot';
 import { PawPattern } from '../ui/PawPattern';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 export function ConfigMissing({ isDark, onToggleTheme }) {
   return (
@@ -14,14 +14,7 @@ export function ConfigMissing({ isDark, onToggleTheme }) {
           <BrandLogoMark className="w-8 h-8" />
           <span className="font-display text-xl font-semibold">{SITE_CONFIG.brandName}</span>
         </div>
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          aria-label={isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
-        >
-          {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-        </button>
+        <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
