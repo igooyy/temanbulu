@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  /* Warm Soft Playful — Light Theme */
+  --bg-canvas: #FFF8F0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F7EFE5;
+  --bg-header: rgba(255, 248, 240, 0.84);
+  --bg-sheet: rgba(255, 255, 255, 0.94);
+
+  --text-primary: #2D241E;
+  --text-secondary: #625348;
+  --text-muted: #7C6B5E;
+
+  --border-subtle: rgba(45, 36, 30, 0.09);
+  --border-strong: rgba(45, 36, 30, 0.16);
+
+  /* Brand accents (WCAG AA checked against white / cream) */
+  --accent-primary: #C85E12;
+  --accent-primary-hover: #AD4E0B;
+  --accent-primary-soft: #FDEBD9;
+  --accent-primary-text: #8F3E05;
+  --accent-on-primary: #FFFFFF;
+
+  --accent-teal: #1D7874;
+  --accent-teal-soft: #E0F2F1;
+  --accent-teal-text: #135451;
+
+  /* Semantic Status Badge tokens */
+  --status-adopt-bg: #E2F4EA;
+  --status-adopt-text: #16653B;
+  --status-adopt-border: #BFE5CF;
+
+  --status-foster-bg: #E1EEFC;
+  --status-foster-text: #184E8C;
+  --status-foster-border: #BDD8F7;
+
+  --status-darurat-bg: #FCE6E6;
+  --status-darurat-text: #9E1F1F;
+  --status-darurat-border: #F5BFBF;
+
+  --status-adopted-bg: #EFEAE4;
+  --status-adopted-text: #594E45;
+  --status-adopted-border: #DDD4CA;
+
+  /* Soft layered shadows */
+  --shadow-card: 0 2px 6px rgba(68, 43, 21, 0.04), 0 12px 28px -12px rgba(68, 43, 21, 0.1);
+  --shadow-card-hover: 0 6px 14px rgba(68, 43, 21, 0.06), 0 20px 36px -14px rgba(68, 43, 21, 0.16);
+  --shadow-sheet: 0 20px 60px -16px rgba(45, 36, 30, 0.25);
+
+  --paw-color: rgba(182, 118, 63, 0.085);
+  --blob-warm: rgba(247, 198, 148, 0.34);
+  --blob-teal: rgba(154, 214, 209, 0.28);
+  --shimmer-a: #F4ECE2;
+  --shimmer-b: #FFF9F2;
+  --focus-ring: #C85E12;
+  --scrollbar-thumb: rgba(45, 36, 30, 0.2);
+}
+
+.dark {
+  /* Warm dark brown-blue (never pure black) */
+  --bg-canvas: #19171F;
+  --bg-surface: #23202B;
+  --bg-surface-soft: #2C2836;
+  --bg-header: rgba(25, 23, 31, 0.85);
+  --bg-sheet: rgba(35, 32, 43, 0.96);
+
+  --text-primary: #F7EFE7;
+  --text-secondary: #C8BDB4;
+  --text-muted: #A69A90;
+
+  --border-subtle: rgba(247, 239, 231, 0.1);
+  --border-strong: rgba(247, 239, 231, 0.2);
+
+  --accent-primary: #E9863B;
+  --accent-primary-hover: #F29854;
+  --accent-primary-soft: rgba(233, 134, 59, 0.18);
+  --accent-primary-text: #F9C396;
+  --accent-on-primary: #1F140B;
+
+  --accent-teal: #5CBDB8;
+  --accent-teal-soft: rgba(92, 189, 184, 0.16);
+  --accent-teal-text: #9AE0DC;
+
+  --status-adopt-bg: rgba(46, 160, 101, 0.18);
+  --status-adopt-text: #8AE3B2;
+  --status-adopt-border: rgba(138, 227, 178, 0.28);
+
+  --status-foster-bg: rgba(74, 144, 226, 0.18);
+  --status-foster-text: #9CC7FA;
+  --status-foster-border: rgba(156, 199, 250, 0.28);
+
+  --status-darurat-bg: rgba(235, 87, 87, 0.2);
+  --status-darurat-text: #FFB0B0;
+  --status-darurat-border: rgba(255, 176, 176, 0.3);
+
+  --status-adopted-bg: rgba(180, 170, 160, 0.16);
+  --status-adopted-text: #D2C8BF;
+  --status-adopted-border: rgba(210, 200, 191, 0.24);
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25), 0 12px 26px -12px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.32), 0 22px 40px -14px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+
+  --paw-color: rgba(233, 134, 59, 0.065);
+  --blob-warm: rgba(233, 134, 59, 0.12);
+  --blob-teal: rgba(92, 189, 184, 0.1);
+  --shimmer-a: #2A2633;
+  --shimmer-b: #343040;
+  --focus-ring: #F29854;
+  --scrollbar-thumb: rgba(247, 239, 231, 0.22);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom utility helpers */
+.bg-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-surface-soft {
+  background-color: var(--bg-surface-soft);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.border-strong {
+  border-color: var(--border-strong);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-sheet {
+  box-shadow: var(--shadow-sheet);
+}
+
+.glass-header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-sheet {
+  background-color: var(--bg-sheet);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Hide scrollbars on horizontal filter rails while keeping scroll functional */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle shimmer using transform only */
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-box {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--shimmer-a);
+}
+
+.skeleton-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--shimmer-b), transparent);
+  animation: shimmerSlide 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Light mascot & ornament CSS animations (transform / opacity only) */
+@keyframes tailWag {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes gentleBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95%, 97% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes subtleWiggle {
+  0%, 88%, 100% {
+    transform: rotate(0deg);
+  }
+  91% {
+    transform: rotate(-4deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+  97% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes daruratPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes pawHoverWiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-tail {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tailWag 2.8s ease-in-out infinite;
+}
+
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentleBlink 5.2s ease-in-out infinite;
+}
+
+.animate-blink-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentleBlink 6.4s ease-in-out 1.4s infinite;
+}
+
+.animate-fab-wiggle {
+  animation: subtleWiggle 6s ease-in-out 2s infinite;
+}
+
+.animate-darurat-pulse {
+  animation: daruratPulse 2.4s ease-in-out infinite;
+}
+
+.group:hover .paw-wiggle {
+  animation: pawHoverWiggle 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Safe area padding for iOS notch/home bar */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-box::after,
+  .animate-tail,
+  .animate-blink,
+  .animate-blink-delay,
+  .animate-fab-wiggle,
+  .animate-darurat-pulse,
+  .group:hover .paw-wiggle {
+    animation: none !important;
+  }
+}

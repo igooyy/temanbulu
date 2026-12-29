@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temanbulu — Papan Adopsi, Foster &amp; Darurat Kucing/Anjing</title>
+    <meta
+      name="description"
+      content="Setiap bulu berhak punya rumah. Papan informasi publik untuk adopsi, foster, dan laporan darurat kucing serta anjing di Indonesia, tanpa login."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Temanbulu — Setiap bulu berhak punya rumah." />
+    <meta
+      property="og:description"
+      content="Papan informasi publik untuk adopsi, foster, dan laporan darurat kucing serta anjing di Indonesia. Posting gratis tanpa login."
+    />
+    <meta property="og:url" content="https://temanbulu.my.id/" />
+    <meta property="og:image" content="https://temanbulu.my.id/og-cover.jpg" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Temanbulu — Setiap bulu berhak punya rumah." />
+    <meta
+      name="twitter:description"
+      content="Papan informasi publik untuk adopsi, foster, dan laporan darurat kucing serta anjing di Indonesia."
+    />
+    <meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A171E" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E87A24'/%3E%3Cellipse cx='32' cy='41' rx='13' ry='11' fill='%23FFF8F0'/%3E%3Cellipse cx='19' cy='27' rx='5.2' ry='6.8' transform='rotate(-18 19 27)' fill='%23FFF8F0'/%3E%3Cellipse cx='29' cy='19' rx='4.8' ry='6.5' transform='rotate(-6 29 19)' fill='%23FFF8F0'/%3E%3Cellipse cx='40' cy='20' rx='4.8' ry='6.5' transform='rotate(10 40 20)' fill='%23FFF8F0'/%3E%3Cellipse cx='47' cy='29' rx='5' ry='6.4' transform='rotate(24 47 29)' fill='%23FFF8F0'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,SOFT,wght@9..144,100,500..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('temanbulu-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          /* ignore storage errors */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
